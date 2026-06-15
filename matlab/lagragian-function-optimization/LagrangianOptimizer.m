@@ -27,7 +27,6 @@ methods
         obj.handleEqualityConstraint = handleEqualityConstraint;
         obj.handleInequalityConstraint = handleInequalityConstraint;
     end
-
     function result = solve(obj, x0, options)
         if nargin < 3
             options = struct();
@@ -118,15 +117,6 @@ methods
         result.finalEqualityConstraint = cEqFinal;
         result.finalInequalityConstraint = cIneqFinal;
         result.finalConstraintViolation = [cEqFinal; max(cIneqFinal, 0)];
-    end
-
-    function [LValue, gradL] = lagrangianAt(obj, x, lambda, mu)
-        [fValue, gradF, ~] = obj.evaluateCostFunction(x);
-        [cEq, jacEq] = obj.evaluateEqualityConstraint(x);
-        [cIneq, jacIneq] = obj.evaluateInequalityConstraint(x);
-
-        LValue = fValue + lambda.' * cEq + mu.' * cIneq;
-        gradL = gradF + jacEq.' * lambda + jacIneq.' * mu;
     end
 
     function applyOptions(obj, options)
